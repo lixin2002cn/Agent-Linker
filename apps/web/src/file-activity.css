@@ -1,0 +1,36 @@
+.file-activity b {
+  color: var(--blue);
+  margin-left: 8px;
+}
+.file-activity button {
+  min-height: 30px;
+  padding: 3px 6px;
+  border: 0;
+  color: var(--blue);
+  white-space: nowrap;
+}
+.file-activity > a {
+  display: grid;
+  gap: 3px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.file-activity > a:hover strong {
+  color: var(--blue);
+}
+.rail .file-activity > .row {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  padding: 12px 15px 12px 19px;
+  box-shadow: 0 1px var(--line);
+}
+.rail .file-activity h2 {
+  padding: 0;
+  position: static;
+  box-shadow: none;
+}
+.rail .file-activity > a {
+  padding: 12px 19px;
+}

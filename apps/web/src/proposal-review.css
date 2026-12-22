@@ -1,0 +1,31 @@
+.write-block {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.proposal-diff {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  margin: 10px 0;
+  font-size: 13px;
+}
+.proposal-diff pre {
+  max-height: 320px;
+  max-width: 100%;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 8px;
+  font-size: 12px;
+  user-select: text;
+}
+.proposal-diff pre [data-op='+'] {
+  background: rgba(26, 172, 92, 0.14);
+}
+.proposal-diff pre [data-op='-'] {
+  background: rgba(224, 67, 76, 0.14);
+}
+.proposal-diff .check {
+  margin-top: 10px;
+}

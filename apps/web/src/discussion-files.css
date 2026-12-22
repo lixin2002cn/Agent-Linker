@@ -1,0 +1,233 @@
+.df-choose[hidden] {
+  display: none !important;
+}
+.df-tray,
+.df-cards {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0;
+  min-width: 0;
+}
+.df-tray {
+  max-height: 170px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.df-pending,
+.df-card {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  min-width: 0;
+  max-width: 100%;
+}
+.df-card {
+  width: min(285px, 100%);
+  flex-wrap: wrap;
+}
+.df-pending {
+  flex: 1 1 300px;
+  flex-wrap: wrap;
+}
+.df-cards .df-primary,
+.df-tray .df-primary {
+  display: flex;
+  flex: 1 1 96px;
+  align-items: center;
+  text-align: left;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 5px;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+.df-primary > svg {
+  flex: none;
+  color: var(--blue);
+}
+.df-primary span {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+.df-primary b,
+.df-primary small {
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.df-primary b {
+  font-weight: 550;
+}
+.df-primary small,
+.df-pending label,
+.df-tray small {
+  font-size: 13px;
+  color: var(--sub);
+}
+.df-pending label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+.df-pending label input {
+  height: 15px;
+  width: 15px;
+  margin: 0;
+  accent-color: var(--blue);
+}
+.df-warning {
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  flex-basis: 100%;
+  color: var(--sub);
+  margin: 4px;
+}
+.df-warning button,
+.df-warning button:hover {
+  border: 0;
+  padding: 4px;
+  color: var(--blue);
+  background: transparent;
+}
+.df-card .icon,
+.df-pending .icon {
+  flex: none;
+  padding: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.df-card .icon svg,
+.df-pending .icon svg {
+  height: 15px;
+  width: 15px;
+}
+.df-cards .df-primary:hover,
+.df-tray .df-primary:hover {
+  background: var(--soft);
+}
+.df-cards .df-primary:focus-visible,
+.df-tray .df-primary:focus-visible {
+  outline: 2px solid var(--blue);
+}
+.df-card:has(.df-warning) {
+  border-color: var(--edge);
+}
+
+.df-page {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.df-page select,
+.df-page label input[type='number'] {
+  width: auto;
+  min-width: 0;
+  max-width: 150px;
+  padding: 4px;
+  height: 30px;
+  font-size: 13px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.df-page label input[type='number'] {
+  width: 60px;
+}
+.df-scope {
+  width: 100%;
+  padding: 0 5px 3px;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  color: var(--sub);
+}
+.df-crop {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  background: var(--ice);
+}
+.df-crop button {
+  min-height: 30px;
+  padding: 4px 6px;
+  font-size: 13px;
+  color: var(--blue);
+  border: 0;
+  background: transparent;
+  gap: 4px;
+}
+.df-crop button:disabled {
+  cursor: default;
+}
+.df-crop button:hover:enabled {
+  background: color-mix(in srgb, var(--ice) 90%, var(--blue));
+}
+.df-crop button svg {
+  width: 15px;
+  height: 15px;
+}
+.df-crop button + button {
+  color: var(--sub);
+  font-weight: 450;
+}
+.df-hint {
+  display: block;
+  margin: 4px 0;
+  color: var(--sub);
+  line-height: 1.45;
+}
+.df-share {
+  display: flex;
+  flex: 1 0 100%;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  border-top: 1px solid var(--line);
+  padding: 5px 5px 2px;
+  line-height: 1.45;
+}
+.df-share label {
+  color: var(--ink);
+  font-weight: 550;
+}
+.df-share:has(input:checked) label {
+  color: var(--blue);
+}
+.df-share small {
+  flex: 1 1 165px;
+  white-space: normal;
+}
+.df-tray:has(.df-share) {
+  max-height: min(250px, 36dvh);
+}
+.df-pending:has(.df-crop) {
+  position: relative;
+  padding-right: 34px;
+}
+.df-pending:has(.df-crop) > .icon {
+  position: absolute;
+  top: 4px;
+  right: 3px;
+}
+@media (max-width: 650px) {
+  .chat-room:has(.df-tray) {
+    grid-template-rows: auto minmax(92px, 1fr) auto;
+  }
+  .df-hint {
+    font-size: 12px;
+  }
+}

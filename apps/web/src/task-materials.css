@@ -1,0 +1,47 @@
+.task-materials {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  border: 1px solid var(--line, #dce3ed);
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.task-materials small {
+  display: block;
+  line-height: 1.55;
+}
+.task-material-list {
+  max-height: 192px;
+  overflow: auto;
+  display: grid;
+  gap: 4px;
+}
+.task-material-list label {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px;
+  border-radius: 6px;
+  min-width: 0;
+  cursor: pointer;
+}
+.task-material-list label:has(:checked) {
+  background: rgba(60, 110, 230, 0.09);
+}
+.task-material-list label:has(:disabled) {
+  cursor: default;
+  opacity: 0.76;
+}
+.task-material-list input[type='checkbox'] {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin: 2px 0;
+}
+.task-materials summary {
+  cursor: pointer;
+  margin-bottom: 6px;
+}

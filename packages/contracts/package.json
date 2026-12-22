@@ -1,0 +1,14 @@
+{
+  "name": "@linker/contracts",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./disk": "./src/disk.ts",
+    "./file-limits": "./src/file-limits.ts",
+    "./selection": "./src/selection.ts"
+  },
+  "dependencies": {
+    "zod": "^4.1.0"
+  }
+}

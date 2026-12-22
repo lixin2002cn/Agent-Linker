@@ -1,0 +1,64 @@
+.memories {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.memory-filter {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  margin: 6px 0;
+}
+.memories article {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--line);
+  padding: 16px 0 8px;
+}
+.memories article strong {
+  min-width: 0;
+}
+.memories article p {
+  line-height: 1.75;
+  color: var(--ink);
+}
+.memories article button {
+  min-height: 30px;
+  padding: 3px 9px;
+}
+.memories details,
+.memories .text-link {
+  font-size: 13px;
+  color: var(--blue);
+}
+.memories summary {
+  cursor: pointer;
+  width: fit-content;
+}
+.memories blockquote {
+  border-left: 2px solid var(--edge);
+  margin: 8px 0;
+  padding-left: 12px;
+  color: var(--sub);
+  white-space: pre-wrap;
+}
+.memory-editor fieldset {
+  min-width: 0;
+  gap: 12px;
+}
+.memory-editor textarea {
+  min-height: 126px;
+  line-height: 1.65;
+}
+.memory-editor p {
+  color: var(--sub);
+  font-size: 13px;
+}
+@media (max-width: 540px) {
+  .memory-filter {
+    grid-template-columns: 1fr;
+  }
+}

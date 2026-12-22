@@ -1,0 +1,23 @@
+{
+  "name": "@linker/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@linker/contracts": "*",
+    "katex": "^0.19.1",
+    "lucide-react": "^0.562.0",
+    "markdown-it": "^15.1.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/katex": "^0.16.8",
+    "@types/markdown-it": "^14.2.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "vite": "^7.3.0"
+  }
+}

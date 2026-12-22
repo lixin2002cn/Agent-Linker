@@ -1,0 +1,48 @@
+.repository-settings {
+  margin-block: 22px;
+  scroll-margin-top: 18px;
+  overflow-wrap: anywhere;
+}
+.repository-settings .line {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.repository-settings p {
+  margin: 5px 0;
+  font-size: 13px;
+}
+.repository-settings .line > div {
+  min-width: 0;
+  max-width: 100%;
+}
+.repository-editor {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  border: 0;
+  padding: 14px 18px;
+}
+.repository-editor :is(input:not([type='checkbox']), select) {
+  width: 100%;
+  min-width: 0;
+}
+.remote-member {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.remote-member p {
+  margin: 3px 0;
+  font-size: 13px;
+  color: var(--ink);
+}
+.remote-member button {
+  min-height: 28px;
+  padding: 4px 9px;
+  font-size: 12px;
+}
+.github-choice input[type='radio'] {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  padding: 0;
+}

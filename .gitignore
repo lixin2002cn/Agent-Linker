@@ -1,0 +1,25 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.envrc
+.pgpass*
+.npmrc
+*.key
+*.pem
+*.p12
+*.pfx
+*.dump
+data/
+*.sqlite*
+*.log
+.DS_Store
+
+# Local agents, test runs and deployment evidence stay off GitHub.
+/.agents/
+/skills-lock.json
+/artifacts/
+/ops/bin/
+/ops/pgsql-*/
+/ops/git-*/

@@ -1,0 +1,43 @@
+{
+  "name": "agent-linker",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && npm run build:connector && npm run build -w @linker/web",
+    "build:connector": "node apps/connector/build.mjs",
+    "pretest": "npm run build:connector",
+    "start": "node --env-file-if-exists=.env --import tsx apps/server/src/main.ts",
+    "connector": "node --import tsx apps/connector/src/cli.ts",
+    "test": "node --import tsx --test --test-concurrency=1 tests/*.test.ts",
+    "format": "prettier --write 'apps/*/src/**/*.{ts,tsx,css}' 'packages/contracts/src/*.ts' 'tests/**/*.ts'",
+    "test:files": "node --import tsx --test tests/stage3.test.ts && node --import tsx tests/web-files.ts",
+    "test:github": "node --import tsx tests/github.ts",
+    "test:recovery": "node --import tsx tests/recovery.ts && node --import tsx tests/recovery-rounds.ts && node --import tsx tests/recovery-materials.ts",
+    "test:operations": "node --import tsx --test tests/stage4.test.ts && node --import tsx tests/web-operations.ts",
+    "test:web": "node scripts/web-regression.mjs",
+    "test:onboard": "node --import tsx tests/web-onboard.ts",
+    "probe": "node --import tsx tests/probe.ts",
+    "test:binaries": "node --import tsx tests/binaries.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.15.0",
+    "@types/ws": "^8.5.0",
+    "embedded-postgres": "17.12.0-beta.19",
+    "esbuild": "0.28.2",
+    "playwright-core": "^1.56.0",
+    "prettier": "^3.6.0",
+    "typescript": "~5.9.3"
+  },
+  "dependencies": {
+    "tsx": "^4.20.0"
+  }
+}

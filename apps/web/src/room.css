@@ -1,0 +1,198 @@
+.chat-room {
+  display: grid;
+  grid-template-rows: auto minmax(160px, 1fr) auto;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 420px;
+  max-width: 1040px;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.chat-room > .room-head {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.room-scroll {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 12px clamp(8px, 3vw, 44px);
+  scrollbar-width: thin;
+}
+.room-scroll article {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 12px;
+  padding: 13px 10px;
+  border-radius: 10px;
+}
+.room-scroll article.room-focus {
+  background: var(--ice);
+}
+.room-scroll p {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.75;
+  color: var(--ink);
+}
+.room-scroll blockquote {
+  border-left: 2px solid var(--edge);
+  padding-left: 10px;
+  color: var(--sub);
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+.room-scroll .room-quote,
+.room-scroll a.text-link,
+.room-file-label {
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.room-file-label small {
+  flex-shrink: 0;
+}
+.room-avatar {
+  align-self: start;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--sub);
+  font-weight: 600;
+}
+.room-avatar.bot {
+  background: var(--ice);
+  color: var(--blue);
+  border-radius: 9px;
+}
+.room-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 4px;
+}
+.room-actions button,
+.room-run button {
+  min-height: 24px;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  font-size: 12px;
+  color: var(--mute);
+  background: transparent;
+}
+.room-actions button:hover,
+.room-run button:hover {
+  color: var(--blue);
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+  .room-scroll article:not(:hover):not(:focus-within) .room-actions > button:not(:first-child) {
+    opacity: 0;
+  }
+}
+.room-run {
+  margin-top: 8px;
+  color: var(--sub);
+  font-size: 13px;
+}
+.room-input {
+  margin: 6px clamp(8px, 3vw, 44px) 18px;
+  position: relative;
+  border: 1px solid var(--edge);
+  border-radius: 13px;
+  padding: 10px 14px;
+  box-shadow: 0 3px 12px #15223708;
+}
+.room-input:focus-within {
+  border-color: var(--blue);
+}
+.room-input textarea,
+.room-input textarea:focus {
+  resize: vertical;
+  outline: none;
+  border: none;
+  box-shadow: none;
+  padding: 4px 0;
+  min-height: 68px;
+  max-height: 260px;
+}
+.room-input small,
+.room-agents small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.room-options {
+  position: absolute;
+  bottom: calc(100% + 7px);
+  left: 0;
+  max-width: 100%;
+  width: 350px;
+  max-height: min(32vh, 280px);
+  overflow: auto;
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 0 6px 20px #16233715;
+  border: 1px solid var(--line);
+  padding: 5px;
+  z-index: 5;
+}
+.room-options button {
+  border: 0;
+  width: 100%;
+  justify-content: flex-start;
+  background: transparent;
+  overflow-wrap: anywhere;
+}
+.room-options button[aria-selected='true'],
+.connection-steps .subtle[aria-pressed='true'] {
+  background: var(--ice);
+  color: var(--blue);
+}
+.room-agents > .row {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.room-agents > div > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 650px) {
+  .chat-room {
+    max-width: 100%;
+    min-height: 365px;
+  }
+  .chat-room > .room-head {
+    padding: 10px;
+  }
+  .room-scroll article {
+    padding: 10px 4px;
+    gap: 8px;
+  }
+  .room-input {
+    padding: 8px;
+    margin-bottom: 8px;
+  }
+  .chat-room > .room-head > .inline:first-child {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .room-input > .row {
+    gap: 6px;
+  }
+  .room-input > .row > small {
+    font-size: 12px;
+  }
+  .room-input .primary {
+    font-size: 13px;
+  }
+}

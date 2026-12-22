@@ -1,0 +1,131 @@
+dialog:has(> .dialog-body > .mcp-setup) {
+  width: min(530px, calc(100% - 28px));
+}
+.mcp-setup,
+.mcp-block {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.mcp-setup {
+  gap: 18px;
+}
+.mcp-block {
+  gap: 10px;
+}
+.mcp-setup > :is(.mcp-block, .mcp-guide):not(:first-child) {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.mcp-block .device-projects {
+  color: var(--sub);
+}
+.mcp-block .device-projects a {
+  color: var(--blue);
+}
+.mcp-copy {
+  padding: 7px 10px 7px 13px;
+  gap: 4px;
+  word-break: normal;
+}
+.mcp-copy code {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  user-select: all;
+}
+.mcp-feedback {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.mcp-permissions {
+  gap: 6px;
+}
+.mcp-permissions label {
+  display: flex;
+  align-items: start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.mcp-permissions label:hover {
+  background: var(--bg);
+}
+.mcp-permissions label:has(input:checked) {
+  background: var(--ice);
+}
+.mcp-permissions label:has(input:checked) strong {
+  color: var(--blue);
+}
+.mcp-permissions input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 3px 0 0;
+  accent-color: var(--blue);
+}
+.mcp-permissions small {
+  display: block;
+  color: var(--sub);
+  margin-top: 2px;
+}
+.mcp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.mcp-guide summary {
+  color: var(--sub);
+}
+.mcp-guide summary .inline {
+  display: inline-flex;
+  vertical-align: middle;
+  gap: 8px;
+}
+.mcp-guide .mcp-block {
+  gap: 14px;
+}
+.mcp-guide .mcp-copy {
+  align-items: flex-start;
+}
+.mcp-guide .mcp-copy code {
+  padding-block: 5px;
+}
+.mcp-clients {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  padding: 3px;
+  background: var(--soft);
+  border-radius: 10px;
+}
+.mcp-clients button {
+  border: none;
+  background: transparent;
+  color: var(--sub);
+  padding: 5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mcp-clients button[aria-pressed='true'] {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 1px 4px #1018281a;
+}
+@media (max-width: 420px) {
+  .mcp-clients {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mcp-setup {
+    gap: 14px;
+  }
+  .mcp-setup .row > button {
+    padding-inline: 9px;
+  }
+}

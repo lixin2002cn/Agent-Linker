@@ -1,0 +1,61 @@
+services:
+  postgres:
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: linker
+      POSTGRES_DB: linker
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a hexadecimal database password}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U linker -d linker"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  server:
+    build: .
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 45s
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${PORT:-3000}:3000"
+    environment:
+      PORT: 3000
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?Set HTTPS origin}
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:?Set GitHub client ID}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:?Set GitHub client secret}
+      SERVICE_ADMIN_GITHUB_IDS: ${SERVICE_ADMIN_GITHUB_IDS:-}
+      GITHUB_PROJECT_ACCESS_JSON: ${GITHUB_PROJECT_ACCESS_JSON:-}
+      GITHUB_WRITE_REPOSITORIES_JSON: ${GITHUB_WRITE_REPOSITORIES_JSON:-}
+      SESSION_SECRET: ${SESSION_SECRET:?Set session secret}
+      DATABASE_URL: postgresql://linker:${POSTGRES_PASSWORD}@postgres:5432/linker
+      FILE_SOURCES_JSON: ${FILE_SOURCES_JSON:-}
+      GIT_MIRROR_DIR: /srv/data/mirrors
+      EVIDENCE_DIR: /srv/data/evidence
+      LINKER_ATTACHMENT_UPLOADS: "${LINKER_ATTACHMENT_UPLOADS:-*}"
+      LINKER_ATTACHMENT_INPUTS: "${LINKER_ATTACHMENT_INPUTS:-*}"
+      LINKER_ATTACHMENT_OUTPUTS: "${LINKER_ATTACHMENT_OUTPUTS:-*}"
+      SAFE_RECOVERY_MODE: ${SAFE_RECOVERY_MODE:-true}
+      ENABLE_CODE_WRITE: ${ENABLE_CODE_WRITE:-false}
+      ENABLE_GPU_EXEC: ${ENABLE_GPU_EXEC:-false}
+      ENABLE_FEISHU_WEBHOOK: ${ENABLE_FEISHU_WEBHOOK:-false}
+      OPERATION_POLICIES_JSON: ${OPERATION_POLICIES_JSON:-}
+      GITHUB_WRITE_TOKEN: ${GITHUB_WRITE_TOKEN:-}
+      FEISHU_ALLOWED_ENDPOINTS_JSON: ${FEISHU_ALLOWED_ENDPOINTS_JSON:-}
+      JOBS_DIR: /srv/data/jobs
+      SLURM_BIN_DIR: ${SLURM_BIN_DIR:-}
+    volumes:
+      - ./data/evidence:/srv/data/evidence
+      - ./data/mirrors:/srv/data/mirrors
+      - ./data/sources:/srv/data/sources:ro
+      - ./data/jobs:/srv/data/jobs
+      - ./data/scripts:/srv/data/scripts:ro
+      - ./data/remotes:/srv/data/remotes
+volumes:
+  pgdata:

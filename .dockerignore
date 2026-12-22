@@ -1,0 +1,21 @@
+# Only include files used by the multi-stage build.
+**
+!package.json
+!package-lock.json
+!tsconfig.json
+!apps/
+!apps/**
+!packages/
+!packages/**
+!db/
+!db/**
+!tests/
+!tests/**
+!scripts/
+!scripts/container.mjs
+**/node_modules
+**/dist
+**/.env
+**/.env.*
+**/*.log
+**/.DS_Store

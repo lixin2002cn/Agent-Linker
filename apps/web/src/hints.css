@@ -1,0 +1,31 @@
+.control-hint {
+  position: fixed;
+  inset: auto;
+  pointer-events: none;
+  margin: 0;
+  padding: 5px 9px;
+  max-width: min(320px, calc(100vw - 12px));
+  overflow-wrap: anywhere;
+  background: var(--cta);
+  color: var(--inv);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.55;
+  border: 0;
+  border-radius: 6px;
+  box-shadow: 0 3px 12px #10182822;
+  z-index: 10000;
+}
+html[data-session-locked] body > :not(.session-lock),
+html[data-session-locked] dialog:not(.session-lock) {
+  visibility: hidden !important;
+}
+.session-lock {
+  padding: 24px;
+}
+.session-lock::backdrop {
+  background: var(--bg);
+}
+.session-lock button {
+  margin-top: 16px;
+}

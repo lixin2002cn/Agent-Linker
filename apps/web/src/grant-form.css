@@ -1,0 +1,25 @@
+.grant-editor {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.grant-editor fieldset {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.grant-mount,
+.grant-summary {
+  display: grid;
+  gap: 9px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.grant-mount input:not([type='checkbox']) {
+  min-width: 0;
+}
+.grant-mount .icon {
+  flex: none;
+}
+.grant-editor p {
+  margin: 4px 0;
+}

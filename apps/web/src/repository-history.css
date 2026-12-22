@@ -1,0 +1,30 @@
+dialog:has(.repository-archive) {
+  width: min(850px, 94vw);
+}
+.repository-archive {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.repository-archive select {
+  max-width: 100%;
+}
+.repository-archive article {
+  padding-block: 16px;
+  border-top: 1px solid var(--line);
+}
+.repository-archive article > p {
+  white-space: pre-wrap;
+}
+.repository-archive blockquote {
+  margin: 12px 0;
+  padding-left: 12px;
+  border-left: 3px solid var(--blue);
+}
+.archive-original {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  height: min(60vh, 600px);
+  margin-top: 12px;
+  overflow: auto;
+  border: 1px solid var(--line);
+}

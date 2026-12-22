@@ -1,0 +1,19 @@
+.delegates,
+.collab-progress {
+  display: grid;
+  gap: 9px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--soft);
+  overflow-wrap: anywhere;
+}
+.delegates {
+  max-height: 220px;
+  overflow: auto;
+}
+.collab-progress progress {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--blue);
+}

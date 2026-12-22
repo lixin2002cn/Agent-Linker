@@ -1,0 +1,7 @@
+# Use only with a cluster-matched client, a dedicated submit identity and shared job storage.
+services:
+  server:
+    volumes:
+      - /etc/slurm:/etc/slurm:ro
+      - /run/munge:/run/munge:ro
+      - /srv/data/jobs:/srv/data/jobs

@@ -1,0 +1,4 @@
+# Local execution only. Requires a CUDA-capable server image and the NVIDIA container runtime.
+services:
+  server:
+    gpus: all

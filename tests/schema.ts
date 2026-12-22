@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict'
+import type { Pool } from 'pg'
+
+const schema = [
+  'users',
+  'projects',
+  'project_members',
+  'invitations',
+  'agents',
+  'project_agents',
+  'agent_server_scopes',
+  'tasks',
+  'task_dependencies',
+  'task_collaborations',
+  'task_events',
+  'attempts',
+  'deliveries',
+  'delivery_origins',
+  'approvals',
+  'code_proposals',
+  'file_comments',
+  'file_source_bindings',
+  'repository_bindings',
+  'repository_collaborators',
+  'repository_operations',
+  'audit_logs',
+  'project_memberships',
+  'revoked_sessions',
+  'project_spaces',
+  'project_rooms',
+  'member_workspaces',
+  'space_files',
+  'chat_messages',
+  'room_agents',
+  'answer_runs',
+  'run_guidance',
+  'discussion_files',
+  'discussion_preparations',
+  'discussion_file_runs',
+  'discussion_selections',
+  'directory_references',
+  'task_material_grants',
+  'private_threads',
+  'project_decisions',
+  'memories',
+  'service_settings',
+]
+export async function assertSchema(pool: Pool) {
+  const { rows } = await pool.query("SELECT tablename FROM pg_tables WHERE schemaname='public'")
+  assert.deepEqual(rows.map(({ tablename }) => tablename).sort(), [...schema].sort())
+}

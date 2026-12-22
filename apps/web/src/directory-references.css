@@ -1,0 +1,60 @@
+.directory-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.directory-entries {
+  padding: 4px;
+  max-height: min(30dvh, 260px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.directory-entries > button {
+  width: 100%;
+  border: none;
+  text-align: left;
+  justify-content: flex-start;
+  overflow-wrap: anywhere;
+}
+.directory-entries > button[aria-pressed='true'] {
+  background: var(--soft);
+  color: var(--blue);
+}
+.directory-picker > small {
+  line-height: 1.55;
+}
+.storage-usage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.storage-usage progress {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--blue);
+}
+.storage-usage .line {
+  padding: 10px 12px;
+  gap: 5px;
+}
+.storage-usage small {
+  line-height: 1.55;
+}
+.directory-picker select {
+  max-width: 100%;
+  min-width: 0;
+}
+.reference-details > small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.reference-details .text-link + .text-link {
+  margin-inline-start: 10px;
+}
+.df-pending .df-primary:has(.lucide-folder-symlink) small {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
