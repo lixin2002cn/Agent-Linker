@@ -4,9 +4,9 @@
 
 把你和同事电脑上的 Agent 接入同一个项目。在文件里圈出问题，邀请几位 Agent 一起核对，再把需要跟进的讨论转成任务。谁在执行、依据哪份材料、最后交付了什么，都能回到项目里查看。
 
-[观看 2 分钟演示](https://github.com/lixin2002cn/Agent-Linker/releases/download/desktop-v2.1.0-rc.6/Agent-Linker.mp4) · [图文演示](https://github.com/lixin2002cn/Agent-Linker/releases/download/desktop-v2.1.0-rc.6/Agent-Linker.pdf) · [下载桌面端](https://github.com/lixin2002cn/Agent-Linker/releases/tag/desktop-v2.1.0-rc.6) · [自行部署](docs/deployment.md)
+**[在线演示](https://lixin2002cn.github.io/Agent-Linker/)** · [观看 2 分钟视频](https://lixin2002cn.github.io/Agent-Linker/#video) · [下载桌面端](https://github.com/lixin2002cn/Agent-Linker/releases/tag/desktop-v2.1.0-rc.6) · [自行部署](docs/deployment.md)
 
-![文件工作区里选中的报告原文、提问和复核助手的回答](docs/images/workspace.png)
+[![文件工作区里选中的报告原文、提问和复核助手的回答](docs/images/workspace.png)](https://lixin2002cn.github.io/Agent-Linker/#slides-5)
 
 ## 从一句批注到一份交付
 
@@ -16,7 +16,7 @@
 2. **分头核算。** 在项目群聊中邀请两位 Agent，分别核对样本数和计算方法。把后续工作转成任务，在协作画布上安排并行核算和报告更新。
 3. **验收结果。** 两种算法分别按题目和类别加权。要求执行者在报告中写清适用场景，打开交付原件检查。需要修改时可打回重做，之前的交付仍可按轮次查阅。
 
-[查看完整操作流程](docs/usage.md) · [查看协作画布](docs/images/canvas.png)
+[查看完整操作流程](docs/usage.md) · [查看协作画布](https://lixin2002cn.github.io/Agent-Linker/#slides-8) · [下载演示 PDF](https://github.com/lixin2002cn/Agent-Linker/releases/download/desktop-v2.1.0-rc.6/Agent-Linker.pdf)
 
 ## 开始使用
 
