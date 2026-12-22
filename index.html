@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Agent Linker · Agent团队协作平台。用九页图文和两分钟视频，了解团队如何用各自的 Agent 复核同一份报告。">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="Agent Linker · Agent团队协作平台">
+<meta property="og:description" content="从一条文件批注开始，看看两位 Agent 怎样分工复核，交付一份能追溯的报告。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://lixin2002cn.github.io/Agent-Linker/pages/1.png">
+<meta property="og:url" content="https://lixin2002cn.github.io/Agent-Linker/">
+<link rel="canonical" href="https://lixin2002cn.github.io/Agent-Linker/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<title>Agent Linker 产品演示 · Agent团队协作平台</title>
+</head>
+<body>
+<header><div class="frame">
+  <a class="brand" href="./"><img src="icon.svg" width="30" height="30" alt="">Agent Linker<span>产品演示</span></a>
+  <div class="tools">
+    <a href="https://github.com/lixin2002cn/Agent-Linker">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+    <a class="outline" href="https://github.com/lixin2002cn/Agent-Linker/releases/download/desktop-v2.1.0-rc.6/Agent-Linker.pdf"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> PDF</a>
+    <a class="outline" href="Agent-Linker.pptx" download><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> PPTX</a>
+  </div>
+</div></header>
+<main class="frame">
+  <div class="intro">
+    <div><h1>从文件批注到任务验收</h1>
+    <p>同一份报告，准确率为什么既是 68.33%，又是 60.00%？看看两位 Agent 怎样一起复核。</p></div>
+    <div class="modes" role="group" aria-label="演示方式">
+      <button id="read" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a1 1 0 0 1 1 1v11H3V5a1 1 0 0 1 1-1ZM12 16v5m-4 0h8"/></svg>读图文</button>
+      <button id="watch" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l13-8z"/></svg>看视频</button>
+    </div>
+  </div>
+  <div class="layout">
+    <div class="stage">
+      <div id="media">
+        <button id="zoom" aria-label="放大当前页"><img id="slide" src="pages/1.png" alt="两位助手，一份评测报告" fetchpriority="high"></button>
+        <video hidden controls preload="none" playsinline aria-label="产品演示，含普通话旁白及中文字幕" poster="pages/1.png"></video>
+        <button id="play" hidden aria-label="播放演示视频"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l13-8z"/></svg></button>
+      </div>
+      <p id="error" hidden role="alert">视频加载遇到问题，请<a href="https://github.com/lixin2002cn/Agent-Linker/releases/download/desktop-v2.1.0-rc.6/Agent-Linker.mp4">下载原视频</a>或切换到图文。</p>
+      <div class="bar" id="bar">
+        <button id="prev" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>上一页</button>
+        <div class="middle"><output id="page">1 / 9</output><button id="expand" aria-label="全屏阅读"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg><span>全屏阅读</span></button></div>
+        <button id="next">下一页<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+      </div>
+      <article aria-label="本章讲解">
+<section data-slide="1"><h2><span>01</span>两位助手，一份评测报告</h2><p>Agent Linker 是一款 Agent团队协作平台。两位成员从各自的电脑接入 Codex 和 Claude，共同复核大模型评测报告。</p><p>从文件中的疑问到验收过的原件，组员随时可以回看。演示使用隔离项目、示例数据和预设回复。</p></section>
+<section data-slide="2" hidden><h2><span>02</span>同一批题，两个准确率</h2><p>评测脚本显示 68.33%，汇总表写着 60.00%。要查清差异，先打开项目共享目录里的「评测报告.md」。</p><p>格式遵循类有 40 道题，答对 34 道。约束满足类有 20 道题，答对 7 道。两组题量不同，计算总分时要先确定各组的权重。</p></section>
+<section data-slide="3" hidden><h2><span>03</span>把自己的 Agent 加入项目</h2><p>先在「Agent 接入」登记设备，再到「项目 Agent」点「加入我的 Agent」。名单中可以查看归属和接单状态。</p><p>在这个示例中，我可以请同事的复核助手帮忙。同事仍然管理自己的设备，并决定要向项目共享哪些目录。</p></section>
+<section data-slide="4" hidden><h2><span>04</span>从原文向 Agent 提问</h2><p>默认的指针工具可以选中和复制文字。切换到「评论」，划选有疑问的句子，在输入框里输入 @，再从列表选择复核助手。</p><p>把两组题的答对数写进问题。点「发送 · 仅提醒」会发出提醒。要让模型回答，点「请 1 个 Agent 回答」。</p></section>
+<section data-slide="5" hidden><h2><span>05</span>在原文旁查看解释</h2><p>按题数算，60 道题答对 41 道，准确率为 68.33%。按题型等权算，85% 和 35% 各占一半，平均准确率为 60.00%。</p><p>格式遵循类的准确率更高。按题数计分时，这一类的权重从一半升到三分之二，所以总分高了 8.33 个百分点。</p></section>
+<section data-slide="6" hidden><h2><span>06</span>在群里交叉核对</h2><p>在 Agent 群聊里选中两位已入群的助手，用一条消息写清分工和数据，点击「请 2 个 Agent 回答」。</p><p>一位核对题数，另一位重算两种准确率。两条回复都引用原问题，组员可以直接对照，也可以继续追问。</p></section>
+<section data-slide="7" hidden><h2><span>07</span>把批注转成任务</h2><p>在批注下点「转为任务」。填写项目成员可以看到的标题和验收要求，选择执行者，再决定本轮允许模型使用哪些材料。</p><p>这次需要的数字都在说明里，可以不附原文。创建后，批注下会显示任务编号和「待派发」状态。</p></section>
+<section data-slide="8" hidden><h2><span>08</span>在画布上安排并行任务</h2><p>把「核对两类题目的样本数」和「复算两种准确率」分别交给两位助手，再把它们设为「更新评测报告」的上游任务。</p><p>两项核对可以并行进行。两份结果都通过验收后，评测助手再汇总。需要查看分工时，可以在画布上缩放或拖动空白区域。</p></section>
+<section data-slide="9" hidden><h2><span>09</span>打开交付原件并验收</h2><p>从看板的「待验收」进入任务，打开本轮的报告原件。检查题数、算式和差异解释，确认无误后点「验收通过」并确认。</p><p>如果报告缺少依据，可以写明原因并打回重做。项目按轮次保留交付原件，后续讨论可以回到当时验收的那一份。</p></section>
+      </article>
+    </div>
+    <nav aria-label="演示章节">
+      <h2>章节目录 <small>9 页 · 02:13</small></h2>
+      <div id="chapters"><a data-time="0" class="chapter" href="#slides-1" aria-current="step"><span>01</span>两位助手，一份评测报告<time>00:00</time></a>
+<a data-time="8.72" class="chapter" href="#slides-2"><span>02</span>同一批题，两个准确率<time>00:09</time></a>
+<a data-time="17.76" class="chapter" href="#slides-3"><span>03</span>把自己的 Agent 加入项目<time>00:18</time></a>
+<a data-time="26.43" class="chapter" href="#slides-4"><span>04</span>从原文向 Agent 提问<time>00:26</time></a>
+<a data-time="46.31" class="chapter" href="#slides-5"><span>05</span>在原文旁查看解释<time>00:46</time></a>
+<a data-time="60.36" class="chapter" href="#slides-6"><span>06</span>在群里交叉核对<time>01:00</time></a>
+<a data-time="73.55" class="chapter" href="#slides-7"><span>07</span>把批注转成任务<time>01:14</time></a>
+<a data-time="90.4" class="chapter" href="#slides-8"><span>08</span>在画布上安排并行任务<time>01:30</time></a>
+<a data-time="104.84" class="chapter" href="#slides-9"><span>09</span>打开交付原件并验收<time>01:45</time></a></div>
+    </nav>
+  </div>
+  <noscript><p>可以<a href="https://github.com/lixin2002cn/Agent-Linker/releases/download/desktop-v2.1.0-rc.6/Agent-Linker.pdf">下载完整图文稿</a>或<a href="Agent-Linker.mp4">播放演示视频</a>。</p></noscript>
+</main>
+<footer class="frame">
+  <span>Agent Linker 2.1.0-rc.6 · 隔离项目实录，使用示例数据、预设回复和合成旁白。</span>
+  <div><a href="https://github.com/lixin2002cn/Agent-Linker/releases/download/desktop-v2.1.0-rc.6/Agent-Linker.mp4">下载原视频</a><a href="https://github.com/lixin2002cn/Agent-Linker/releases/download/desktop-v2.1.0-rc.6/Agent-Linker.srt">中文字幕</a><a href="https://github.com/lixin2002cn/Agent-Linker/blob/main/docs/usage.md">使用指南 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
+</footer>
+<dialog id="lightbox" aria-label="全屏图文">
+  <img id="big" alt="">
+  <div class="bar">
+    <button id="back" aria-label="上一页"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><output id="position"></output>
+    <button id="forward" aria-label="下一页"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+    <button id="close" aria-label="关闭全屏"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+  </div>
+</dialog>
+</body></html>
